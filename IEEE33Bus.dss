@@ -1,0 +1,163 @@
+! =============================================================================
+! IEEE 33-Bus Radial Distribution System — OpenDSS 模型
+! =============================================================================
+! 标准参考: M.E. Baran and F.F. Wu, "Network Reconfiguration in Distribution
+!   Systems for Loss Reduction and Load Balancing," IEEE Trans. Power
+!   Delivery, vol. 4, no. 2, pp. 1401-1407, April 1989.
+!
+! 基准参数:
+!   基准电压: 12.66 kV (线电压)
+!   基准容量: 10 MVA
+!   33 个节点, 32 条支路 (正常运行为辐射状)
+!   另有 5 条联络开关 (Tie Switches): 支路 33-37
+!
+! 节点编号: 1 (电源) ~ 33
+! =============================================================================
+
+Clear
+
+New Circuit.IEEE33Bus
+~ basekv=12.66
+~ pu=1.0
+~ phases=3
+~ bus1=1
+~ Angle=0
+~ MVASC3=200
+~ MVASC1=210
+
+! ── 设置电压基准 ──
+Set Voltagebases=[12.66]
+Calcvoltagebases
+
+! =============================================================================
+! 线路定义 (32 条常闭支路)
+! 阻抗参数: R1, X1 单位为 ohm/km; Length 单位为 km
+! 为简化, 我们将 R*Length 和 X*Length 直接赋值 (Length=1, R1/X1=总阻抗)
+! =============================================================================
+
+! 支路 1: 节点 1 → 2
+New Line.Line1  Bus1=1  Bus2=2  Phases=3  R1=0.0922  X1=0.0477  Length=1  Units=km
+! 支路 2: 节点 2 → 3
+New Line.Line2  Bus1=2  Bus2=3  Phases=3  R1=0.4930  X1=0.2511  Length=1  Units=km
+! 支路 3: 节点 3 → 4
+New Line.Line3  Bus1=3  Bus2=4  Phases=3  R1=0.3660  X1=0.1864  Length=1  Units=km
+! 支路 4: 节点 4 → 5
+New Line.Line4  Bus1=4  Bus2=5  Phases=3  R1=0.3811  X1=0.1941  Length=1  Units=km
+! 支路 5: 节点 5 → 6
+New Line.Line5  Bus1=5  Bus2=6  Phases=3  R1=0.8190  X1=0.7070  Length=1  Units=km
+! 支路 6: 节点 6 → 7
+New Line.Line6  Bus1=6  Bus2=7  Phases=3  R1=0.1872  X1=0.6188  Length=1  Units=km
+! 支路 7: 节点 7 → 8
+New Line.Line7  Bus1=7  Bus2=8  Phases=3  R1=0.7114  X1=0.2351  Length=1  Units=km
+! 支路 8: 节点 8 → 9
+New Line.Line8  Bus1=8  Bus2=9  Phases=3  R1=1.0300  X1=0.7400  Length=1  Units=km
+! 支路 9: 节点 9 → 10
+New Line.Line9  Bus1=9  Bus2=10  Phases=3  R1=1.0440  X1=0.7400  Length=1  Units=km
+! 支路 10: 节点 10 → 11
+New Line.Line10  Bus1=10  Bus2=11  Phases=3  R1=0.1966  X1=0.0650  Length=1  Units=km
+! 支路 11: 节点 11 → 12
+New Line.Line11  Bus1=11  Bus2=12  Phases=3  R1=0.3744  X1=0.1238  Length=1  Units=km
+! 支路 12: 节点 12 → 13
+New Line.Line12  Bus1=12  Bus2=13  Phases=3  R1=1.4680  X1=1.1550  Length=1  Units=km
+! 支路 13: 节点 13 → 14
+New Line.Line13  Bus1=13  Bus2=14  Phases=3  R1=0.5416  X1=0.7129  Length=1  Units=km
+! 支路 14: 节点 14 → 15
+New Line.Line14  Bus1=14  Bus2=15  Phases=3  R1=0.5910  X1=0.5260  Length=1  Units=km
+! 支路 15: 节点 15 → 16
+New Line.Line15  Bus1=15  Bus2=16  Phases=3  R1=0.7463  X1=0.5450  Length=1  Units=km
+! 支路 16: 节点 16 → 17
+New Line.Line16  Bus1=16  Bus2=17  Phases=3  R1=1.2890  X1=1.7210  Length=1  Units=km
+! 支路 17: 节点 17 → 18
+New Line.Line17  Bus1=17  Bus2=18  Phases=3  R1=0.7320  X1=0.5740  Length=1  Units=km
+! 支路 18: 节点 2 → 19
+New Line.Line18  Bus1=2  Bus2=19  Phases=3  R1=0.1640  X1=0.1565  Length=1  Units=km
+! 支路 19: 节点 19 → 20
+New Line.Line19  Bus1=19  Bus2=20  Phases=3  R1=1.5042  X1=1.3554  Length=1  Units=km
+! 支路 20: 节点 20 → 21
+New Line.Line20  Bus1=20  Bus2=21  Phases=3  R1=0.4095  X1=0.4784  Length=1  Units=km
+! 支路 21: 节点 21 → 22
+New Line.Line21  Bus1=21  Bus2=22  Phases=3  R1=0.7089  X1=0.9373  Length=1  Units=km
+! 支路 22: 节点 3 → 23
+New Line.Line22  Bus1=3  Bus2=23  Phases=3  R1=0.4512  X1=0.3083  Length=1  Units=km
+! 支路 23: 节点 23 → 24
+New Line.Line23  Bus1=23  Bus2=24  Phases=3  R1=0.8980  X1=0.7091  Length=1  Units=km
+! 支路 24: 节点 24 → 25
+New Line.Line24  Bus1=24  Bus2=25  Phases=3  R1=0.8960  X1=0.7011  Length=1  Units=km
+! 支路 25: 节点 6 → 26
+New Line.Line25  Bus1=6  Bus2=26  Phases=3  R1=0.2030  X1=0.1034  Length=1  Units=km
+! 支路 26: 节点 26 → 27
+New Line.Line26  Bus1=26  Bus2=27  Phases=3  R1=0.2842  X1=0.1447  Length=1  Units=km
+! 支路 27: 节点 27 → 28
+New Line.Line27  Bus1=27  Bus2=28  Phases=3  R1=1.0590  X1=0.9337  Length=1  Units=km
+! 支路 28: 节点 28 → 29
+New Line.Line28  Bus1=28  Bus2=29  Phases=3  R1=0.8042  X1=0.7006  Length=1  Units=km
+! 支路 29: 节点 29 → 30
+New Line.Line29  Bus1=29  Bus2=30  Phases=3  R1=0.5075  X1=0.2585  Length=1  Units=km
+! 支路 30: 节点 30 → 31
+New Line.Line30  Bus1=30  Bus2=31  Phases=3  R1=0.9744  X1=0.9630  Length=1  Units=km
+! 支路 31: 节点 31 → 32
+New Line.Line31  Bus1=31  Bus2=32  Phases=3  R1=0.3105  X1=0.3619  Length=1  Units=km
+! 支路 32: 节点 32 → 33
+New Line.Line32  Bus1=32  Bus2=33  Phases=3  R1=0.3410  X1=0.5302  Length=1  Units=km
+
+! =============================================================================
+! 联络开关 (Tie Switches) — 默认断开 (Enabled=No)
+! 这 5 条联络线在网络重构时可闭合
+! =============================================================================
+
+! 联络 33: 节点 25 → 29
+New Line.Tie33  Bus1=25  Bus2=29  Phases=3  R1=0.5000  X1=0.5000  Length=1  Units=km  Enabled=No
+! 联络 34: 节点 8 → 21
+New Line.Tie34  Bus1=8  Bus2=21  Phases=3  R1=2.0000  X1=1.0000  Length=1  Units=km  Enabled=No
+! 联络 35: 节点 12 → 22
+New Line.Tie35  Bus1=12  Bus2=22  Phases=3  R1=2.0000  X1=1.0000  Length=1  Units=km  Enabled=No
+! 联络 36: 节点 9 → 15
+New Line.Tie36  Bus1=9  Bus2=15  Phases=3  R1=2.0000  X1=1.0000  Length=1  Units=km  Enabled=No
+! 联络 37: 节点 18 → 33
+New Line.Tie37  Bus1=18  Bus2=33  Phases=3  R1=0.5000  X1=0.5000  Length=1  Units=km  Enabled=No
+
+! =============================================================================
+! 负荷定义 (节点 2 ~ 33 的有功和无功负荷)
+! 数据来源: Baran & Wu 1989 论文
+! =============================================================================
+
+New Load.Load2   Bus1=2   Phases=3  kV=12.66  kW=100   kvar=60    Model=1
+New Load.Load3   Bus1=3   Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load4   Bus1=4   Phases=3  kV=12.66  kW=120   kvar=80    Model=1
+New Load.Load5   Bus1=5   Phases=3  kV=12.66  kW=60    kvar=30    Model=1
+New Load.Load6   Bus1=6   Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load7   Bus1=7   Phases=3  kV=12.66  kW=200   kvar=100   Model=1
+New Load.Load8   Bus1=8   Phases=3  kV=12.66  kW=200   kvar=100   Model=1
+New Load.Load9   Bus1=9   Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load10  Bus1=10  Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load11  Bus1=11  Phases=3  kV=12.66  kW=45    kvar=30    Model=1
+New Load.Load12  Bus1=12  Phases=3  kV=12.66  kW=60    kvar=35    Model=1
+New Load.Load13  Bus1=13  Phases=3  kV=12.66  kW=60    kvar=35    Model=1
+New Load.Load14  Bus1=14  Phases=3  kV=12.66  kW=120   kvar=80    Model=1
+New Load.Load15  Bus1=15  Phases=3  kV=12.66  kW=60    kvar=10    Model=1
+New Load.Load16  Bus1=16  Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load17  Bus1=17  Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load18  Bus1=18  Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load19  Bus1=19  Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load20  Bus1=20  Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load21  Bus1=21  Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load22  Bus1=22  Phases=3  kV=12.66  kW=90    kvar=40    Model=1
+New Load.Load23  Bus1=23  Phases=3  kV=12.66  kW=90    kvar=50    Model=1
+New Load.Load24  Bus1=24  Phases=3  kV=12.66  kW=420   kvar=200   Model=1
+New Load.Load25  Bus1=25  Phases=3  kV=12.66  kW=420   kvar=200   Model=1
+New Load.Load26  Bus1=26  Phases=3  kV=12.66  kW=60    kvar=25    Model=1
+New Load.Load27  Bus1=27  Phases=3  kV=12.66  kW=60    kvar=25    Model=1
+New Load.Load28  Bus1=28  Phases=3  kV=12.66  kW=60    kvar=20    Model=1
+New Load.Load29  Bus1=29  Phases=3  kV=12.66  kW=120   kvar=70    Model=1
+New Load.Load30  Bus1=30  Phases=3  kV=12.66  kW=200   kvar=600   Model=1
+New Load.Load31  Bus1=31  Phases=3  kV=12.66  kW=150   kvar=70    Model=1
+New Load.Load32  Bus1=32  Phases=3  kV=12.66  kW=210   kvar=100   Model=1
+New Load.Load33  Bus1=33  Phases=3  kV=12.66  kW=60    kvar=40    Model=1
+
+! =============================================================================
+! 求解设置
+! =============================================================================
+Set Mode=Snapshot
+Set ControlMode=Static
+
+Solve
